@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "sturdy_tables",
+  "key": {
+    "S": "minecraft:warped_stem",
+    "W": "minecraft:warped_planks"
+  },
+  "pattern": [
+    "WWW",
+    "S S",
+    "S S"
+  ],
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:warped_sturdy_table"
+  }
+}

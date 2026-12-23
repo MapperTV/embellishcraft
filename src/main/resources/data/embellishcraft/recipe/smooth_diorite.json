@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:polished_diorite"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:smooth_diorite"
+  }
+}

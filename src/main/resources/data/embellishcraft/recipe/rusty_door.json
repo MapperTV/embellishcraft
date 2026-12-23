@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:steel_door",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:rusty_door"
+  }
+}

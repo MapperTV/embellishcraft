@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "embellishcraft:dark_metal_floor_slab",
+    "S": "#c:rods/steel"
+  },
+  "pattern": [
+    "  P",
+    " PS",
+    "PS "
+  ],
+  "result": {
+    "count": 8,
+    "id": "embellishcraft:steel_large_suspended_stairs"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:damaged_paving",
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:damaged_paving_pressure_plate"
+  }
+}

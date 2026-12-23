@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "embellishcraft:acacia_fancy_table"
+    ]
+  },
+  "requirements": [
+    [
+      "has_acacia_planks",
+      "has_the_recipe"
+    ]
+  ],
+  "criteria": {
+    "has_acacia_planks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:acacia_planks"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "embellishcraft:acacia_fancy_table"
+      }
+    }
+  }
+}

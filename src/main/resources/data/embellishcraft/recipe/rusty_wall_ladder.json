@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "minecraft:water_bucket",
+    "l": "embellishcraft:steel_wall_ladder"
+  },
+  "pattern": [
+    "lll",
+    "lbl",
+    "lll"
+  ],
+  "result": {
+    "count": 8,
+    "id": "embellishcraft:rusty_wall_ladder"
+  }
+}

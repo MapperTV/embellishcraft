@@ -1,15 +1,15 @@
 {
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "create"
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
     }
   ],
   "type": "create:splashing",
   "ingredients": [
-    {
-      "item": "embellishcraft:steel_wall_ladder"
-    }
+    "embellishcraft:steel_wall_ladder"
   ],
   "results": [
     {

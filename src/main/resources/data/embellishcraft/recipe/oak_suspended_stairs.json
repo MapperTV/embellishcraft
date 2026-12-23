@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "suspended_stairs",
+  "key": {
+    "P": "minecraft:oak_slab",
+    "S": "#c:rods/wooden"
+  },
+  "pattern": [
+    "  P",
+    " PS",
+    "PS "
+  ],
+  "result": {
+    "count": 4,
+    "id": "embellishcraft:oak_suspended_stairs"
+  }
+}

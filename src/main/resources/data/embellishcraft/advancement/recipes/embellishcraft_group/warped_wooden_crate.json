@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "embellishcraft:warped_wooden_crate"
+    ]
+  },
+  "requirements": [
+    [
+      "has_warped_planks",
+      "has_the_recipe"
+    ]
+  ],
+  "criteria": {
+    "has_warped_planks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:warped_planks"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "embellishcraft:warped_wooden_crate"
+      }
+    }
+  }
+}

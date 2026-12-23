@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:weared_bricks",
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:weared_bricks_pressure_plate"
+  }
+}

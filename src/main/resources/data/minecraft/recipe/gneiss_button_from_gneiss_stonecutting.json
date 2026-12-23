@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:gneiss",
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:gneiss_button"
+  }
+}

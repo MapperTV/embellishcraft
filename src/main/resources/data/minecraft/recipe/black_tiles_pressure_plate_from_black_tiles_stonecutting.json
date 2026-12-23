@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:black_tiles",
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:black_tiles_pressure_plate"
+  }
+}

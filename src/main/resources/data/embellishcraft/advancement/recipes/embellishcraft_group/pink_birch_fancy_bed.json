@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "embellishcraft:pink_birch_fancy_bed"
+    ]
+  },
+  "requirements": [
+    [
+      "has_birch_planks",
+      "has_the_recipe"
+    ]
+  ],
+  "criteria": {
+    "has_birch_planks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:birch_planks"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "embellishcraft:pink_birch_fancy_bed"
+      }
+    }
+  }
+}

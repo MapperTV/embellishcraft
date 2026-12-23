@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:clay_ball",
+    "W": "#c:dyes/white"
+  },
+  "pattern": [
+    " C ",
+    "CWC",
+    " C "
+  ],
+  "result": {
+    "count": 4,
+    "id": "embellishcraft:plate"
+  }
+}

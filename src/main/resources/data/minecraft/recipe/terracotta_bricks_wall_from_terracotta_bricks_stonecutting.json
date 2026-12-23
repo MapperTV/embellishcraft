@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:terracotta_bricks",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:terracotta_bricks_wall"
+  }
+}

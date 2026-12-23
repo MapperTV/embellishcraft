@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:gneiss_tiles",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:gneiss_tiles_stairs"
+  }
+}

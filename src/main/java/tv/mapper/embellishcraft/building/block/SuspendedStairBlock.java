@@ -1,18 +1,19 @@
 package tv.mapper.embellishcraft.building.block;
 
 import java.util.List;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -37,9 +38,10 @@ import tv.mapper.embellishcraft.furniture.entity.SitEntity;
 import tv.mapper.mapperbase.api.block.tools.ToolTiers;
 import tv.mapper.mapperbase.api.block.tools.ToolTypes;
 
+
 public class SuspendedStairBlock extends SittableBlock implements SimpleWaterloggedBlock
 {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private boolean isLarge = false;
 
@@ -143,7 +145,7 @@ public class SuspendedStairBlock extends SittableBlock implements SimpleWaterlog
     private static final VoxelShape SHAPE_LARGE_E = Shapes.or(LARGE_E, BAR_E);
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         switch((Direction)state.getValue(FACING))
         {
@@ -161,7 +163,7 @@ public class SuspendedStairBlock extends SittableBlock implements SimpleWaterlog
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         switch((Direction)state.getValue(FACING))
         {
@@ -192,13 +194,13 @@ public class SuspendedStairBlock extends SittableBlock implements SimpleWaterlog
         this.isLarge = isLarge;
     }
 
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos)
+    protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
     {
         if(stateIn.getValue(WATERLOGGED))
         {
-            worldIn.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
-        return super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+        return super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
     @Override
@@ -228,13 +230,13 @@ public class SuspendedStairBlock extends SittableBlock implements SimpleWaterlog
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult result)
     {
-        if(!level.isClientSide && this.isLarge)
+        if(!level.isClientSide() && this.isLarge)
         {
             Entity sitEntity = null;
-            List<SitEntity> sitEntities = level.getEntities(InitFurnitureEntities.SIT_ENTITY.get(), new AABB(pos), sit -> true);
+            List<SitEntity> sitEntities = level.getEntities(InitFurnitureEntities.SIT_ENTITY, new AABB(pos), sit -> true);
             if(sitEntities.isEmpty())
             {
-                sitEntity = InitFurnitureEntities.SIT_ENTITY.get().spawn((ServerLevel)level, pos, MobSpawnType.TRIGGERED);
+                sitEntity = InitFurnitureEntities.SIT_ENTITY.spawn((ServerLevel)level, pos, EntitySpawnReason.TRIGGERED);
                 player.startRiding(sitEntity);
                 return InteractionResult.SUCCESS;
             }

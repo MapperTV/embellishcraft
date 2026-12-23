@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "embellishcraft:purple_dark_oak_fancy_bed",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "embellishcraft:purple_dark_oak_fancy_bed",
+            "state": {
+              "part": "head"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ]
+}

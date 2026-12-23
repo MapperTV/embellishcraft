@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:lime_table_lamp",
+    "minecraft:lever"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:lime_manual_table_lamp"
+  }
+}

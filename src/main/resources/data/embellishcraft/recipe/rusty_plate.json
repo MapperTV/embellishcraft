@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "d": "#c:dyes/orange",
+    "i": "#c:plates/steel"
+  },
+  "pattern": [
+    " i ",
+    "idi",
+    " i "
+  ],
+  "result": {
+    "count": 8,
+    "id": "embellishcraft:rusty_plate"
+  }
+}

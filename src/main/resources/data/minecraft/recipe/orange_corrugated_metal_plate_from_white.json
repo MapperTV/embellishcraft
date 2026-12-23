@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "embellishcraft:white_corrugated_metal_plate",
+    "#c:dyes/orange"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:orange_corrugated_metal_plate"
+  }
+}

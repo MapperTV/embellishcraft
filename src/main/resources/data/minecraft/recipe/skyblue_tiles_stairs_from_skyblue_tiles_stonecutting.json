@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:skyblue_tiles",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:skyblue_tiles_stairs"
+  }
+}

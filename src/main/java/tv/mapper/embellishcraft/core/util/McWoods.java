@@ -2,9 +2,9 @@ package tv.mapper.embellishcraft.core.util;
 
 import java.util.Arrays;
 import java.util.Comparator;
-
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
+
 
 public enum McWoods implements StringRepresentable
 {

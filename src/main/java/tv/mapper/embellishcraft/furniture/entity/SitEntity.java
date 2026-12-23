@@ -1,6 +1,9 @@
 package tv.mapper.embellishcraft.furniture.entity;
 
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.syncher.SynchedEntityData.Builder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -20,7 +23,7 @@ public class SitEntity extends Entity
     {
         super.removePassenger(passenger);
         passenger.setPos(passenger.getX(), passenger.getY() + .75, passenger.getZ());
-        this.kill();
+        this.discard();
     }
 
     @Override
@@ -42,11 +45,17 @@ public class SitEntity extends Entity
     {}
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compound)
+    protected void readAdditionalSaveData(ValueInput input)
     {}
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compound)
+    protected void addAdditionalSaveData(ValueOutput output)
     {}
 
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage)
+    {
+        return false;
+    }
 }

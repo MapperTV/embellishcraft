@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "c": "minecraft:cobblestone",
+    "i": "minecraft:light_gray_concrete_powder"
+  },
+  "pattern": [
+    "ic",
+    "ci"
+  ],
+  "result": {
+    "count": 4,
+    "id": "embellishcraft:damaged_paving"
+  }
+}

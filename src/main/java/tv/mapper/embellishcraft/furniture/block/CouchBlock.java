@@ -1,15 +1,16 @@
 package tv.mapper.embellishcraft.furniture.block;
 
 import java.util.stream.IntStream;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -17,7 +18,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.material.FluidState;
@@ -28,9 +28,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import tv.mapper.mapperbase.api.block.tools.ToolTiers;
 import tv.mapper.mapperbase.api.block.tools.ToolTypes;
 
+
 public class CouchBlock extends SittableBlock implements SimpleWaterloggedBlock
 {
-    public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
     public static final BooleanProperty LEFT_END = BooleanProperty.create("left_end");
     public static final BooleanProperty RIGHT_END = BooleanProperty.create("right_end");
@@ -105,7 +106,7 @@ public class CouchBlock extends SittableBlock implements SimpleWaterloggedBlock
         return true;
     }
 
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         return (SLAB_BOTTOM_SHAPES)[SHAPE_BY_STATE[this.getCouchShape(state)]];
     }
@@ -115,7 +116,7 @@ public class CouchBlock extends SittableBlock implements SimpleWaterloggedBlock
         return state.getValue(SHAPE).ordinal() * 4 + state.getValue(FACING).get2DDataValue();
     }
 
-    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
     {
         return !level.isEmptyBlock(pos.below());
     }
@@ -211,7 +212,7 @@ public class CouchBlock extends SittableBlock implements SimpleWaterloggedBlock
         return StairsShape.STRAIGHT;
     }
 
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos)
+    protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
     {
         BlockState leftstate;
         BlockState rightstate;
@@ -267,13 +268,13 @@ public class CouchBlock extends SittableBlock implements SimpleWaterloggedBlock
 
         if(stateIn.getValue(WATERLOGGED))
         {
-            worldIn.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
 
         if(facing == Direction.DOWN && !this.canSurvive(stateIn, worldIn, currentPos))
             return Blocks.AIR.defaultBlockState();
 
-        return facing.getAxis().isHorizontal() ? stateIn.setValue(SHAPE, shape).setValue(LEFT_END, leftend).setValue(RIGHT_END, rightend) : super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+        return facing.getAxis().isHorizontal() ? stateIn.setValue(SHAPE, shape).setValue(LEFT_END, leftend).setValue(RIGHT_END, rightend) : super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
     private static boolean isDifferentCouch(BlockState state, BlockGetter worldIn, BlockPos pos, Direction face)

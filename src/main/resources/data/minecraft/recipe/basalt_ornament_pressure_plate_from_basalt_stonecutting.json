@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:basalt_ornament",
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:basalt_ornament_pressure_plate"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:smooth_jade",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:smooth_jade_stairs"
+  }
+}

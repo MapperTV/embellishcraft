@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:smooth_slate",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:smooth_slate_wall"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:larvikite",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:larvikite_wall"
+  }
+}

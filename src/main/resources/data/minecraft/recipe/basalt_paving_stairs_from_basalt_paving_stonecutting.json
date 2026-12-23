@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:basalt_paving",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:basalt_paving_stairs"
+  }
+}

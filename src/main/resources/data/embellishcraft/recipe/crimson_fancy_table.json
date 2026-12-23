@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fancy_tables",
+  "pattern": [
+    "WWW",
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "W": "minecraft:crimson_planks",
+    "S": "minecraft:crimson_stem"
+  },
+  "result": {
+    "id": "embellishcraft:crimson_fancy_table",
+    "count": 2
+  }
+}

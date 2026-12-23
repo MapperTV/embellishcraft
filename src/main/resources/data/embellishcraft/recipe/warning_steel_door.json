@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:steel_door",
+    "#c:dyes/yellow"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:warning_steel_door"
+  }
+}

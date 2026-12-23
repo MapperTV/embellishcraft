@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "embellishcraft:white_corrugated_metal_plate_stairs",
+    "#c:dyes/blue"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:blue_corrugated_metal_plate_stairs"
+  }
+}

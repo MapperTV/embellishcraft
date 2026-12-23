@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:gneiss"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:gneiss_button"
+  }
+}

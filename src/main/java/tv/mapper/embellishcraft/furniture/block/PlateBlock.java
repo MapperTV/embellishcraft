@@ -4,14 +4,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -56,7 +57,7 @@ public class PlateBlock extends CustomBlock implements SimpleWaterloggedBlock
         this.registerDefaultState(this.stateDefinition.any().setValue(PLATES, 1).setValue(WATERLOGGED, Boolean.valueOf(false)));
     }
 
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         switch(state.getValue(PLATES))
         {
@@ -87,15 +88,15 @@ public class PlateBlock extends CustomBlock implements SimpleWaterloggedBlock
         if(!player.isShiftKeyDown() && state.getValue(PLATES) < 8)
         {
             ItemStack stack = ItemStack.EMPTY;
-            if(player.getMainHandItem().getItem() == InitFurnitureItems.PLATE_ITEM.get())
+            if(player.getMainHandItem().getItem() == InitFurnitureItems.PLATE_ITEM)
                 stack = player.getMainHandItem();
-            else if(player.getOffhandItem().getItem() == InitFurnitureItems.PLATE_ITEM.get())
+            else if(player.getOffhandItem().getItem() == InitFurnitureItems.PLATE_ITEM)
                 stack = player.getOffhandItem();
 
-            if(stack.getItem() == InitFurnitureItems.PLATE_ITEM.get())
+            if(stack.getItem() == InitFurnitureItems.PLATE_ITEM)
             {
                 worldIn.setBlockAndUpdate(pos, state.setValue(PLATES, state.getValue(PLATES) + 1));
-                if(!worldIn.isClientSide)
+                if(!worldIn.isClientSide())
                     worldIn.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
 
                 if(!player.isCreative())
@@ -111,12 +112,12 @@ public class PlateBlock extends CustomBlock implements SimpleWaterloggedBlock
             else
                 worldIn.setBlockAndUpdate(pos, state.setValue(PLATES, state.getValue(PLATES) - 1));
 
-            if(!worldIn.isClientSide)
+            if(!worldIn.isClientSide())
                 worldIn.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
 
             if(!player.isCreative())
             {
-                ItemStack drop = new ItemStack(InitFurnitureBlocks.PLATE.get());
+                ItemStack drop = new ItemStack(InitFurnitureBlocks.PLATE);
                 Containers.dropItemStack(worldIn, pos.getX(), pos.getY(), pos.getZ(), drop);
             }
         }
@@ -129,7 +130,7 @@ public class PlateBlock extends CustomBlock implements SimpleWaterloggedBlock
         builder.add(PLATES, WATERLOGGED);
     }
 
-    public boolean canSurvive(BlockState state, LevelReader worldIn, BlockPos pos)
+    protected boolean canSurvive(BlockState state, LevelReader worldIn, BlockPos pos)
     {
         BlockPos blockpos = pos.below();
         BlockState blockstate = worldIn.getBlockState(blockpos);
@@ -139,17 +140,17 @@ public class PlateBlock extends CustomBlock implements SimpleWaterloggedBlock
             return canSupportCenter(worldIn, pos.below(), Direction.UP);
     }
 
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos)
+    protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
     {
         if(stateIn.getValue(WATERLOGGED))
         {
-            worldIn.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
 
         if(facing == Direction.DOWN && !this.canSurvive(stateIn, worldIn, currentPos))
             return Blocks.AIR.defaultBlockState();
 
-        return super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+        return super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
     public FluidState getFluidState(BlockState state)

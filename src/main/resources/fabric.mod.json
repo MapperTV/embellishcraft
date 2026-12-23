@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "embellishcraft",
+  "version": "${version}",
+  "name": "EmbellishCraft",
+  "description": "EmbellishCraft is a mod that adds various decorative elements to Minecraft.",
+  "authors": [
+    "Mapper"
+  ],
+  "contact": {
+    "homepage": "https://mapper.tv/minecraft/embellishcraft",
+    "sources": "https://github.com/MapperTV/embellishcraft",
+    "issues": "https://github.com/MapperTV/embellishcraft/issues"
+  },
+  "license": "MIT",
+  "icon": "embellishcraft_logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "tv.mapper.embellishcraft.EmbellishCraft"
+    ],
+    "client": [
+      "tv.mapper.embellishcraft.client.EmbellishCraftClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "mapperbase": ">=26.3-8.0.0"
+  }
+}

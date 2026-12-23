@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fancy_tables",
+  "pattern": [
+    "WWW",
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "W": "minecraft:spruce_planks",
+    "S": "minecraft:spruce_log"
+  },
+  "result": {
+    "id": "embellishcraft:spruce_fancy_table",
+    "count": 2
+  }
+}

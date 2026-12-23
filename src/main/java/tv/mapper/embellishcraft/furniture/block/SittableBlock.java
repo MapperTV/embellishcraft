@@ -1,12 +1,11 @@
 package tv.mapper.embellishcraft.furniture.block;
 
 import java.util.List;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,6 +16,7 @@ import tv.mapper.embellishcraft.furniture.entity.SitEntity;
 import tv.mapper.mapperbase.api.block.CustomBlock;
 import tv.mapper.mapperbase.api.block.tools.ToolTiers;
 import tv.mapper.mapperbase.api.block.tools.ToolTypes;
+
 
 public class SittableBlock extends CustomBlock
 {
@@ -33,13 +33,13 @@ public class SittableBlock extends CustomBlock
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult result)
     {
-        if(!level.isClientSide)
+        if(!level.isClientSide())
         {
             Entity sitEntity = null;
-            List<SitEntity> sitEntities = level.getEntities(InitFurnitureEntities.SIT_ENTITY.get(), new AABB(pos), sit -> true);
+            List<SitEntity> sitEntities = level.getEntities(InitFurnitureEntities.SIT_ENTITY, new AABB(pos), sit -> true);
             if(sitEntities.isEmpty())
             {
-                sitEntity = InitFurnitureEntities.SIT_ENTITY.get().spawn((ServerLevel)level, pos, MobSpawnType.TRIGGERED);
+                sitEntity = InitFurnitureEntities.SIT_ENTITY.spawn((ServerLevel)level, pos, EntitySpawnReason.TRIGGERED);
                 player.startRiding(sitEntity);
             }
             else

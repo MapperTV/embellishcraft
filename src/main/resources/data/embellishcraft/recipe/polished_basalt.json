@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "embellishcraft:smooth_basalt"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:polished_basalt"
+  }
+}

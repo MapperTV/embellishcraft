@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:jade_paving",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:jade_paving_wall"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "sturdy_tables",
+  "key": {
+    "S": "minecraft:cherry_log",
+    "W": "minecraft:cherry_planks"
+  },
+  "pattern": [
+    "WWW",
+    "S S",
+    "S S"
+  ],
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:cherry_sturdy_table"
+  }
+}

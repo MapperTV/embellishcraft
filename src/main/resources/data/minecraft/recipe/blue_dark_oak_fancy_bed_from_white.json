@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "embellishcraft:white_dark_oak_fancy_bed",
+    "#c:dyes/blue"
+  ],
+  "result": {
+    "id": "embellishcraft:blue_dark_oak_fancy_bed"
+  }
+}

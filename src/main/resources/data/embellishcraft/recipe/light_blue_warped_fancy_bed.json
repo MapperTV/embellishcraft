@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fancy_beds",
+  "pattern": [
+    "P P",
+    "WWW",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:warped_planks",
+    "W": "minecraft:light_blue_wool"
+  },
+  "result": {
+    "id": "embellishcraft:light_blue_warped_fancy_bed"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "suspended_stairs",
+  "key": {
+    "P": "minecraft:crimson_planks",
+    "S": "#c:rods/wooden"
+  },
+  "pattern": [
+    "  P",
+    " PS",
+    "PS "
+  ],
+  "result": {
+    "count": 4,
+    "id": "embellishcraft:crimson_large_suspended_stairs"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:polished_gneiss",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:polished_gneiss_wall"
+  }
+}

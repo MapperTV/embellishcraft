@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:larvikite_paving",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:larvikite_paving_stairs"
+  }
+}

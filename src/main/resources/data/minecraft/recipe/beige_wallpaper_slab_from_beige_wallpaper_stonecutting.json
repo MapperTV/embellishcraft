@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:beige_wallpaper",
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:beige_wallpaper_slab"
+  }
+}

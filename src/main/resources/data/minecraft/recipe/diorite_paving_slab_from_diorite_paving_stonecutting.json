@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:diorite_paving",
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:diorite_paving_slab"
+  }
+}

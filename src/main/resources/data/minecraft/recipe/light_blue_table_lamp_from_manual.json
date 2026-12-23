@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:light_blue_manual_table_lamp"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:light_blue_table_lamp"
+  }
+}

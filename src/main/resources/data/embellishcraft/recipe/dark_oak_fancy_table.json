@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fancy_tables",
+  "pattern": [
+    "WWW",
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "W": "minecraft:dark_oak_planks",
+    "S": "minecraft:dark_oak_log"
+  },
+  "result": {
+    "id": "embellishcraft:dark_oak_fancy_table",
+    "count": 2
+  }
+}

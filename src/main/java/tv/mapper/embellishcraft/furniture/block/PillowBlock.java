@@ -1,30 +1,24 @@
 package tv.mapper.embellishcraft.furniture.block;
 
 import java.util.List;
-
-import javax.annotation.Nullable;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -33,11 +27,14 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.attribute.BedRule;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 public class PillowBlock extends BedBlock
 {
@@ -53,7 +50,7 @@ public class PillowBlock extends BedBlock
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         switch((Direction)state.getValue(FACING))
         {
@@ -68,13 +65,13 @@ public class PillowBlock extends BedBlock
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         return Shapes.empty();
     }
 
     @Override
-    public boolean canSurvive(BlockState state, LevelReader worldIn, BlockPos pos)
+    protected boolean canSurvive(BlockState state, LevelReader worldIn, BlockPos pos)
     {
         return canSupportCenter(worldIn, pos.below(), Direction.UP);
     }
@@ -86,40 +83,43 @@ public class PillowBlock extends BedBlock
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level worldIn, BlockPos pos, Player player, BlockHitResult hit)
     {
-        if(worldIn.isClientSide)
+        if(worldIn.isClientSide())
         {
             return InteractionResult.CONSUME;
         }
         else
         {
-            if(!canSetSpawn(worldIn))
+            BedRule rule = this.getBedRule(worldIn, pos);
+            if(rule.destroyOnUse())
             {
-                worldIn.removeBlock(pos, false);
-                worldIn.explode((Entity)null, player.damageSources().badRespawnPointExplosion(player.position()), (ExplosionDamageCalculator)null, (double)pos.getX() + 0.5D, (double)pos.getY() + 0.5D, (double)pos.getZ() + 0.5D, 5.0F, true, Level.ExplosionInteraction.TNT);
-                return InteractionResult.SUCCESS;
+                rule.errorMessage().ifPresent(player::sendOverlayMessage);
+                return this.destroyOnUse(state, worldIn, pos, player);
             }
             else if(state.getValue(OCCUPIED))
             {
                 if(!this.kickVillagerOutOfBed(worldIn, pos))
-                {
-                    player.displayClientMessage(Component.translatable("block.minecraft.bed.occupied"), true);
-                }
-
-                return InteractionResult.SUCCESS;
+                    player.sendOverlayMessage(Component.translatable("block.minecraft.bed.occupied"));
             }
             else
             {
-                player.startSleepInBed(pos).ifLeft((p_220173_1_) ->
+                player.startSleepInBed(this, state, rule, pos).ifLeft(problem ->
                 {
-                    if(p_220173_1_ != null)
-                    {
-                        player.displayClientMessage(p_220173_1_.getMessage(), true);
-                    }
-
+                    if(problem.message() != null)
+                        player.sendOverlayMessage(problem.message());
                 });
-                return InteractionResult.SUCCESS;
             }
+            return InteractionResult.SUCCESS;
         }
+    }
+
+    /** A pillow is a single block: the one behind it may be another pillow. */
+    @Override
+    protected InteractionResult destroyOnUse(BlockState state, Level level, BlockPos pos, Player player)
+    {
+        Vec3 center = Vec3.atCenterOf(pos);
+        level.removeBlock(pos, false);
+        level.explode(null, level.damageSources().badRespawnPointExplosion(center), null, center, 5.0F, true, Level.ExplosionInteraction.BLOCK);
+        return InteractionResult.SUCCESS;
     }
 
     private boolean kickVillagerOutOfBed(Level p_226861_1_, BlockPos p_226861_2_)
@@ -137,23 +137,11 @@ public class PillowBlock extends BedBlock
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState state)
-    {
-        return RenderShape.MODEL;
-    }
-
-    @Override
-    public BlockEntity newBlockEntity(BlockPos p_153215_, BlockState p_153216_)
-    {
-        return null;
-    }
-
-    @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos)
+    protected BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random)
     {
         if(stateIn.getValue(WATERLOGGED))
         {
-            worldIn.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
 
         if(facing == Direction.DOWN && !this.canSurvive(stateIn, worldIn, currentPos))

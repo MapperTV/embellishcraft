@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": "#c:dusts/glowstone",
+    "p": "#minecraft:planks",
+    "w": "minecraft:magenta_wool"
+  },
+  "pattern": [
+    " w ",
+    "wgw",
+    " p "
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:magenta_table_lamp"
+  }
+}

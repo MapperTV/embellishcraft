@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:terracotta"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:terracotta_button"
+  }
+}

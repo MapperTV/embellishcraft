@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "d": "#c:dyes/white",
+    "i": "embellishcraft:blue_tiles"
+  },
+  "pattern": [
+    "iii",
+    "idi",
+    "iii"
+  ],
+  "result": {
+    "count": 8,
+    "id": "embellishcraft:skyblue_tiles"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "fancy_doors",
+  "key": {
+    "B": "minecraft:crimson_button",
+    "P": "minecraft:crimson_planks"
+  },
+  "pattern": [
+    "PP",
+    "PB",
+    "PP"
+  ],
+  "result": {
+    "count": 3,
+    "id": "embellishcraft:crimson_fancy_door"
+  }
+}

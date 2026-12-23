@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "fancy_doors",
+  "key": {
+    "B": "minecraft:warped_button",
+    "P": "minecraft:warped_planks"
+  },
+  "pattern": [
+    "PP",
+    "PB",
+    "PP"
+  ],
+  "result": {
+    "count": 3,
+    "id": "embellishcraft:warped_fancy_door"
+  }
+}

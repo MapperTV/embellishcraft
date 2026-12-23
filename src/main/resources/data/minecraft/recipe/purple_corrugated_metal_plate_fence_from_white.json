@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:white_corrugated_metal_plate_fence",
+    "#c:dyes/purple"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:purple_corrugated_metal_plate_fence"
+  }
+}

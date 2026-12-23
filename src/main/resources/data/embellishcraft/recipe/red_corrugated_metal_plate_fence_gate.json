@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "embellishcraft:red_corrugated_metal_plate",
+    "S": "#c:rods/steel"
+  },
+  "pattern": [
+    "S#S",
+    "S#S"
+  ],
+  "result": {
+    "count": 6,
+    "id": "embellishcraft:red_corrugated_metal_plate_fence_gate"
+  }
+}

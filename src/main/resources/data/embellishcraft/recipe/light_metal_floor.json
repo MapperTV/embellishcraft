@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "d": "#c:dyes/gray",
+    "i": "#c:plates/steel"
+  },
+  "pattern": [
+    "iid",
+    "ii "
+  ],
+  "result": {
+    "count": 8,
+    "id": "embellishcraft:light_metal_floor"
+  }
+}

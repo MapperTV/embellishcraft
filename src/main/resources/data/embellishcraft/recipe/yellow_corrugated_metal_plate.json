@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": "#c:dyes/yellow",
+    "i": "#c:plates/steel"
+  },
+  "pattern": [
+    "iii",
+    "idi",
+    "iii"
+  ],
+  "result": {
+    "count": 16,
+    "id": "embellishcraft:yellow_corrugated_metal_plate"
+  }
+}

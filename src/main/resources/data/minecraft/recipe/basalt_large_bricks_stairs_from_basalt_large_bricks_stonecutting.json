@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:basalt_large_bricks",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:basalt_large_bricks_stairs"
+  }
+}

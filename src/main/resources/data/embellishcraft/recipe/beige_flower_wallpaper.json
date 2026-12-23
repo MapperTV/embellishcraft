@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": "#c:dyes/gray",
+    "l": "#c:dyes/pink",
+    "p": "minecraft:paper",
+    "s": "minecraft:stone"
+  },
+  "pattern": [
+    "  s",
+    "lps",
+    "g s"
+  ],
+  "result": {
+    "count": 3,
+    "id": "embellishcraft:beige_flower_wallpaper"
+  }
+}

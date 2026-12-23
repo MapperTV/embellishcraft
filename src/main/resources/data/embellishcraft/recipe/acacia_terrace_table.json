@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "terrace_tables",
+  "key": {
+    "S": "#c:rods/wooden",
+    "W": "minecraft:acacia_pressure_plate"
+  },
+  "pattern": [
+    "WWW",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:acacia_terrace_table"
+  }
+}

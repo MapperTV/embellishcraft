@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "d": "minecraft:gray_concrete_powder",
+    "i": "minecraft:bricks"
+  },
+  "pattern": [
+    "iii",
+    "idi",
+    "iii"
+  ],
+  "result": {
+    "count": 9,
+    "id": "embellishcraft:dark_bricks"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "d": "#c:dyes/gray",
+    "i": "embellishcraft:yellow_tiles"
+  },
+  "pattern": [
+    "iii",
+    "idi",
+    "iii"
+  ],
+  "result": {
+    "count": 8,
+    "id": "embellishcraft:yellow_grey_tiles"
+  }
+}

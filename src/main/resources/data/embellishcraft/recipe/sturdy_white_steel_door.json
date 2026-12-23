@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:plates/steel",
+    "embellishcraft:white_steel_door"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:sturdy_white_steel_door"
+  }
+}

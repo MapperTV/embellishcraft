@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "terrace_tables",
+  "key": {
+    "S": "#c:rods/wooden",
+    "W": "minecraft:dark_oak_pressure_plate"
+  },
+  "pattern": [
+    "WWW",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:dark_oak_terrace_table"
+  }
+}

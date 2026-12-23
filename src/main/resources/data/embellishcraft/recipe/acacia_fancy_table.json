@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fancy_tables",
+  "pattern": [
+    "WWW",
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "W": "minecraft:acacia_planks",
+    "S": "minecraft:acacia_log"
+  },
+  "result": {
+    "id": "embellishcraft:acacia_fancy_table",
+    "count": 2
+  }
+}

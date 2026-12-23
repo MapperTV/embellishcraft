@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "embellishcraft:white_acacia_fancy_bed",
+    "#c:dyes/cyan"
+  ],
+  "result": {
+    "id": "embellishcraft:cyan_acacia_fancy_bed"
+  }
+}

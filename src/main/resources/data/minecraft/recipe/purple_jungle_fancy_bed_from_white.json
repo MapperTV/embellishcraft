@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "embellishcraft:white_jungle_fancy_bed",
+    "#c:dyes/purple"
+  ],
+  "result": {
+    "id": "embellishcraft:purple_jungle_fancy_bed"
+  }
+}

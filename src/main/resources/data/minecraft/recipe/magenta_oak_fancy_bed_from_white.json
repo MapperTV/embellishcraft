@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "embellishcraft:white_oak_fancy_bed",
+    "#c:dyes/magenta"
+  ],
+  "result": {
+    "id": "embellishcraft:magenta_oak_fancy_bed"
+  }
+}

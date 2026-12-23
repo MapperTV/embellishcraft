@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": "#c:dusts/glowstone",
+    "p": "#minecraft:planks",
+    "w": "minecraft:cyan_wool"
+  },
+  "pattern": [
+    " w ",
+    "wgw",
+    " p "
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:cyan_table_lamp"
+  }
+}

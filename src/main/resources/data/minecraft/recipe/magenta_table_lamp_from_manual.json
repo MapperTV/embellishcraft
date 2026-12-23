@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:magenta_manual_table_lamp"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:magenta_table_lamp"
+  }
+}

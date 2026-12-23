@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "embellishcraft:white_spruce_fancy_bed",
+    "#c:dyes/red"
+  ],
+  "result": {
+    "id": "embellishcraft:red_spruce_fancy_bed"
+  }
+}

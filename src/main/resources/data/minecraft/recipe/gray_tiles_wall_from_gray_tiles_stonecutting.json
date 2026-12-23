@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:gray_tiles",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:gray_tiles_wall"
+  }
+}

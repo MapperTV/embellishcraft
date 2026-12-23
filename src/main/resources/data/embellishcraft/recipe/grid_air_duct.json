@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:vent_air_duct",
+    "minecraft:iron_bars"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:grid_air_duct"
+  }
+}

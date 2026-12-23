@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "embellishcraft:white_birch_fancy_bed",
+    "#c:dyes/gray"
+  ],
+  "result": {
+    "id": "embellishcraft:gray_birch_fancy_bed"
+  }
+}

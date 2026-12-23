@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:white_pillow",
+    "#c:dyes/magenta"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:magenta_pillow"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": "#c:dyes/light_blue",
+    "p": "minecraft:paper",
+    "s": "minecraft:stone"
+  },
+  "pattern": [
+    "  s",
+    "lps",
+    "  s"
+  ],
+  "result": {
+    "count": 3,
+    "id": "embellishcraft:white_blue_wallpaper"
+  }
+}

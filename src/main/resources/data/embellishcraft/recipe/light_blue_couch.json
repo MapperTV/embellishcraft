@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "p": "#minecraft:wooden_slabs",
+    "w": "minecraft:light_blue_wool"
+  },
+  "pattern": [
+    "w ",
+    "ww",
+    "pp"
+  ],
+  "result": {
+    "count": 3,
+    "id": "embellishcraft:light_blue_couch"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:sandstone_bricks",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:sandstone_bricks_stairs"
+  }
+}

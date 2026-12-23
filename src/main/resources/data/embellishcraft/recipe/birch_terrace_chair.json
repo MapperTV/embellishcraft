@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "terrace_chairs",
+  "key": {
+    "S": "#c:rods/wooden",
+    "W": "minecraft:birch_pressure_plate"
+  },
+  "pattern": [
+    "S  ",
+    "SWS",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:birch_terrace_chair"
+  }
+}

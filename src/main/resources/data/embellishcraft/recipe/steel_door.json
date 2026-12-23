@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "mapperbase:rivet",
+    "R": "#c:rods/steel",
+    "S": "#c:ingots/steel"
+  },
+  "pattern": [
+    "BS",
+    "RS",
+    "BS"
+  ],
+  "result": {
+    "count": 3,
+    "id": "embellishcraft:steel_door"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "#c:gravels",
+    "i": "embellishcraft:bulkhead"
+  },
+  "pattern": [
+    "c",
+    "i"
+  ],
+  "result": {
+    "count": 2,
+    "id": "embellishcraft:bulkhead_top"
+  }
+}

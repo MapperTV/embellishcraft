@@ -57,7 +57,7 @@ public class TerraceChairBlock extends ChairBlock
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         switch((Direction)state.getValue(FACING))
         {
@@ -75,7 +75,7 @@ public class TerraceChairBlock extends ChairBlock
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
     {
         switch((Direction)state.getValue(FACING))
         {

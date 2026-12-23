@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:andesite_rooftiles",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:andesite_rooftiles_stairs"
+  }
+}

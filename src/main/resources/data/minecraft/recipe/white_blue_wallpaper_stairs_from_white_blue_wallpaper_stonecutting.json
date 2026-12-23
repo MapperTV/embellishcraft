@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "embellishcraft:white_blue_wallpaper",
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:white_blue_wallpaper_stairs"
+  }
+}

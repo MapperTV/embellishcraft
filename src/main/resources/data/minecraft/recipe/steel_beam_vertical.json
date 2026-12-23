@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "i": "#c:ingots/steel"
+  },
+  "pattern": [
+    "i",
+    "i",
+    "i"
+  ],
+  "result": {
+    "count": 9,
+    "id": "embellishcraft:steel_beam"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "embellishcraft:white_table_lamp",
+    "#c:dyes/green"
+  ],
+  "result": {
+    "count": 1,
+    "id": "embellishcraft:green_table_lamp"
+  }
+}

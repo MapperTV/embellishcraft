@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fancy_beds",
+  "pattern": [
+    "P P",
+    "WWW",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "W": "minecraft:black_wool"
+  },
+  "result": {
+    "id": "embellishcraft:black_oak_fancy_bed"
+  }
+}

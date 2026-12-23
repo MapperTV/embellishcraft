@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fancy_beds",
+  "pattern": [
+    "P P",
+    "WWW",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:crimson_planks",
+    "W": "minecraft:yellow_wool"
+  },
+  "result": {
+    "id": "embellishcraft:yellow_crimson_fancy_bed"
+  }
+}
