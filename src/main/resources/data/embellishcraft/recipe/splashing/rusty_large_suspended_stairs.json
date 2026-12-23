@@ -8,9 +8,7 @@
     }
   ],
   "type": "create:splashing",
-  "ingredients": [
-    "embellishcraft:steel_large_suspended_stairs"
-  ],
+  "ingredient": "embellishcraft:steel_large_suspended_stairs",
   "results": [
     {
       "id": "embellishcraft:rusty_large_suspended_stairs"

@@ -8,9 +8,7 @@
     }
   ],
   "type": "create:splashing",
-  "ingredients": [
-    "embellishcraft:steel_rungs"
-  ],
+  "ingredient": "embellishcraft:steel_rungs",
   "results": [
     {
       "id": "embellishcraft:rusty_rungs"

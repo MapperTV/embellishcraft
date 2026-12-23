@@ -8,10 +8,8 @@
     }
   ],
   "type": "create:deploying",
-  "ingredients": [
-    "embellishcraft:steel_beam",
-    "mapperbase:rivet"
-  ],
+  "target": "embellishcraft:steel_beam",
+  "ingredient": "mapperbase:rivet",
   "results": [
     {
       "id": "embellishcraft:bolted_steel_beam"

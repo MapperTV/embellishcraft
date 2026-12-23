@@ -8,9 +8,7 @@
     }
   ],
   "type": "create:splashing",
-  "ingredients": [
-    "embellishcraft:steel_door"
-  ],
+  "ingredient": "embellishcraft:steel_door",
   "results": [
     {
       "id": "embellishcraft:rusty_door"
